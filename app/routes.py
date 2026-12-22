@@ -43,10 +43,17 @@ CAR_SELECT = """SELECT cars.*, users.name AS seller_name, users.phone AS seller_
     LEFT JOIN sellers ON sellers.user_id=cars.seller_id"""
 
 
+@api.get("/")
+def api_index():
+    return jsonify({"message": "AutoVerifie API endpoints", "health": "/api/health"})
+
+
 @api.get("/health")
 def health():
-    get_db().execute("SELECT 1")
-    return jsonify({"status": "ok", "database": "sqlite"})
+    db = get_db()
+    db.execute("SELECT 1")
+    db_type = "postgresql" if getattr(db, "is_postgres", False) else "sqlite"
+    return jsonify({"status": "ok", "database": db_type})
 
 
 @api.post("/auth/register")

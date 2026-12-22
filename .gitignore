@@ -2,4 +2,8 @@
 __pycache__/
 *.py[cod]
 instance/*.db
+*.db
 .pytest_cache/
+serviceAccountKey.json
+serviceAccountKey.json.json
+.env
